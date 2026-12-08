@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact Bhoobana K. about web development, projects, and collaboration.">
+  <meta name="author" content="Bhoobana K.">
+  <title>Contact | Bhoobana K.</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Bhoobana K. home">Bhoobana K.</a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a aria-current="page" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content" class="page-content">
+    <header class="page-heading">
+      <p class="eyebrow">Let's connect</p>
+      <h1>Contact me</h1>
+      <p>Use the form below to send a message.</p>
+    </header>
+    <form class="contact-form" action="#" method="post">
+      <div class="form-field">
+        <label for="full-name">Your name <span aria-hidden="true">*</span></label>
+        <input id="full-name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="form-field">
+        <label for="email">Email address <span aria-hidden="true">*</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="form-field">
+        <label for="subject">Subject</label>
+        <input id="subject" name="subject" type="text">
+      </div>
+      <div class="form-field">
+        <label for="message">Your message <span aria-hidden="true">*</span></label>
+        <textarea id="message" name="message" rows="6" required></textarea>
+      </div>
+      <p class="form-hint">Fields marked with an asterisk (*) are required.</p>
+      <button class="button" type="submit">Send message</button>
+    </form>
+    <p class="form-note">Demo note: this form needs a server-side endpoint or form service before it can deliver messages. The HTML form is keyboard accessible, but it does not send email yet.</p>
+  </main>
+  <footer class="site-footer">
+    <p>© 2026 Bhoobana K. All rights reserved.</p>
+    <a href="index.html">Back to home</a>
+  </footer>
+</body>
+</html>
