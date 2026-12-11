@@ -1,50 +1,622 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Learn about Bhoobana, a computer science student interested in web development and software engineering.">
-  <meta name="author" content="Bhoobana K.">
-  <title>About | Bhoobana K.</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Bhoobana K's personal portfolio showcasing education, skills and projects.">
+<meta name="author" content="Bhoobana K.">
+
+<title>Bhoobana K | Developer Portfolio</title>
+
+<style>
+
+/* CSS VARIABLES */
+
+:root {
+    --bg: #f4f7fc;
+    --surface: #ffffff;
+    --text: #192b45;
+    --muted: #64748b;
+    --primary: #2563eb;
+    --border: #e2e8f0;
+    --shadow: 0 10px 30px rgba(30,60,100,0.08);
+}
+
+body.dark-theme {
+    --bg: #101827;
+    --surface: #1c293b;
+    --text: #f1f5f9;
+    --muted: #b0bfd1;
+    --primary: #8ab4ff;
+    --border: #34445a;
+    --shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    transition: background 0.3s, color 0.3s;
+}
+
+a {
+    color: inherit;
+}
+
+/* ACCESSIBILITY */
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 15px;
+    padding: 10px;
+    background: var(--primary);
+    color: white;
+    z-index: 100;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+/* NAVIGATION */
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px 8%;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    list-style: none;
+}
+
+.nav-list a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-list a:hover {
+    color: var(--primary);
+}
+
+#theme-toggle {
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* HOME */
+
+.hero {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 90px 10%;
+    background:
+        radial-gradient(circle at 85% 20%,
+        rgba(37,99,235,0.13), transparent 35%),
+        var(--bg);
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 70px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.lead {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.button {
+    display: inline-block;
+    padding: 14px 28px;
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.button:hover {
+    transform: translateY(-5px);
+    opacity: 0.9;
+}
+
+/* COMMON SECTION */
+
+section:not(.hero) {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 35px;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.about-card {
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.about-card h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.about-card p {
+    color: var(--muted);
+}
+
+/* EDUCATION */
+
+.education-box {
+    margin-top: 25px;
+    padding: 30px;
+    background: var(--surface);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.education-box h3 {
+    color: var(--primary);
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    text-align: center;
+    padding: 25px;
+    background: var(--surface);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    color: var(--primary);
+    font-weight: bold;
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-7px);
+}
+
+/* PROJECTS */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+}
+
+.project-card h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    color: var(--muted);
+}
+
+/* CONTACT */
+
+.contact-box {
+    max-width: 700px;
+    margin: auto;
+    padding: 35px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.contact-box p {
+    margin: 12px 0;
+    color: var(--muted);
+}
+
+.contact-box a {
+    color: var(--primary);
+}
+
+/* FOOTER */
+
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 30px 8%;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+}
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .projects-grid,
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .site-header {
+        flex-direction: column;
+        padding: 18px 5%;
+    }
+
+    .nav-list {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .nav-list a {
+        font-size: 14px;
+    }
+
+    .hero {
+        min-height: 65vh;
+        padding: 60px 6%;
+    }
+
+    section:not(.hero) {
+        padding: 50px 6%;
+    }
+
+    .about-grid,
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .site-footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+/* ACCESSIBILITY */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+</style>
 </head>
+
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Bhoobana K. home">Bhoobana K.</a>
+
+<a class="skip-link" href="#main-content">
+    Skip to main content
+</a>
+
+<!-- HEADER -->
+
+<header class="site-header">
+
+    <a href="#home" class="brand">Bhoobana K.</a>
+
     <nav aria-label="Main navigation">
-      <ul class="nav-list">
-        <li><a href="index.html">Home</a></li>
-        <li><a aria-current="page" href="about.html">About</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
+        <ul class="nav-list">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
     </nav>
-  </header>
-  <main id="main-content" class="page-content">
-    <header class="page-heading">
-      <p class="eyebrow">A little introduction</p>
-      <h1>About me</h1>
-    </header>
-    <section aria-labelledby="background-title">
-      <h2 id="background-title">My background</h2>
-      <p>I am a B.Tech Computer Science student interested in creating practical software and learning how websites work from the ground up.</p>
-      <p>I enjoy learning through hands-on projects and improving one concept at a time.</p>
+
+    <button id="theme-toggle" type="button"
+        aria-label="Switch to dark mode">🌙</button>
+
+</header>
+
+<main id="main-content">
+
+    <!-- HOME SECTION -->
+
+    <section class="hero" id="home">
+
+        <p class="eyebrow">Welcome to my portfolio</p>
+
+        <h1>Hello, I'm <span>Bhoobana.</span></h1>
+
+        <p class="lead">
+            I am a Computer Science student at VIT Vellore
+            learning to build useful, accessible, and
+            user-friendly web applications.
+        </p>
+
+        <a href="#projects" class="button">
+            Explore My Projects
+        </a>
+
     </section>
-    <section aria-labelledby="skills-title">
-      <h2 id="skills-title">Skills I am developing</h2>
-      <ul class="skill-list">
-        <li>HTML5 and semantic web structure</li>
-        <li>CSS and responsive design</li>
-        <li>JavaScript fundamentals</li>
-        <li>Java and Python programming</li>
-        <li>SQL and database management</li>
-      </ul>
+
+    <!-- ABOUT SECTION -->
+
+    <section id="about">
+
+        <h2 class="section-title">About Me</h2>
+
+        <div class="about-grid">
+
+            <article class="about-card">
+                <h3>Who Am I?</h3>
+                <p>
+                    I am Bhoobana K., pursuing B.Tech
+                    Computer Science and Engineering
+                    at VIT Vellore.
+                </p>
+                <p>
+                    I enjoy learning programming,
+                    developing websites, and exploring
+                    new technologies.
+                </p>
+            </article>
+
+            <article class="about-card">
+                <h3>My Interests</h3>
+                <p>Web Development</p>
+                <p>Programming</p>
+                <p>Database Management</p>
+                <p>Problem Solving</p>
+                <p>Learning New Technologies</p>
+            </article>
+
+        </div>
+
     </section>
-  </main>
-  <footer class="site-footer">
+
+    <!-- EDUCATION SECTION -->
+
+    <section id="education">
+
+        <h2 class="section-title">My Education</h2>
+
+        <article class="education-box">
+            <h3>B.Tech Computer Science and Engineering</h3>
+            <p>Vellore Institute of Technology, Vellore</p>
+            <p>Undergraduate Student</p>
+        </article>
+
+    </section>
+
+    <!-- SKILLS SECTION -->
+
+    <section id="skills">
+
+        <h2 class="section-title">Technical Skills</h2>
+
+        <div class="skills-grid">
+
+            <div class="skill-card">HTML</div>
+            <div class="skill-card">CSS</div>
+            <div class="skill-card">JavaScript</div>
+            <div class="skill-card">Python</div>
+            <div class="skill-card">Java</div>
+            <div class="skill-card">MySQL</div>
+
+        </div>
+
+    </section>
+
+    <!-- PROJECTS SECTION -->
+
+    <section id="projects">
+
+        <h2 class="section-title">My Projects</h2>
+
+        <div class="projects-grid">
+
+            <article class="project-card">
+                <h3>Personal Portfolio</h3>
+                <p>
+                    A personal website developed using
+                    semantic HTML and advanced CSS3
+                    responsive design.
+                </p>
+            </article>
+
+            <article class="project-card">
+                <h3>AgriConnect</h3>
+                <p>
+                    An agricultural product management
+                    system that organizes farmers,
+                    harvest batches, and customer orders.
+                </p>
+            </article>
+
+            <article class="project-card">
+                <h3>Smart Distance Alert</h3>
+                <p>
+                    An ESP32-based distance monitoring
+                    project using an ultrasonic sensor,
+                    LEDs, LCD and buzzer.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT SECTION -->
+
+    <section id="contact">
+
+        <h2 class="section-title">Contact Me</h2>
+
+        <div class="contact-box">
+
+            <p>
+                Thank you for visiting my portfolio!
+            </p>
+
+            <p>
+                Email:
+                <a href="mailto:your-email@example.com">
+                    your-email@example.com
+                </a>
+            </p>
+
+            <p>
+                GitHub:
+                <a href="https://github.com/your-username">
+                    My GitHub Profile
+                </a>
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
     <p>© 2026 Bhoobana K. All rights reserved.</p>
-    <a href="contact.html">Get in touch</a>
-  </footer>
+
+    <a href="#home">Back to Top ↑</a>
+
+</footer>
+
+<!-- DARK MODE JAVASCRIPT -->
+
+<script>
+
+const themeButton = document.getElementById("theme-toggle");
+
+themeButton.addEventListener("click", function() {
+
+    document.body.classList.toggle("dark-theme");
+
+    const isDark =
+        document.body.classList.contains("dark-theme");
+
+    themeButton.textContent = isDark ? "☀️" : "🌙";
+
+    themeButton.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+
+});
+
+</script>
+
 </body>
 </html>
